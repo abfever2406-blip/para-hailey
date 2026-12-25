@@ -1,28 +1,11 @@
-# Para Hailey 🌸
+# Para Hailey
 
-Sitio web interactivo dedicado a Hailey.
+Sitio de una sola página: campo de lirios, canción, álbum y carta.
 
-## Características
-- Camino de lirios de colores con árbol de cerezo (scroll para navegar y ver frases)
-- Tocadiscos con "Nuestra Canción" (Midnight City - M83)
-- Álbum interactivo con los momentos vividos
-- Carta final de agradecimiento
+## Vercel
 
-## Despliegue
-Compatible con **Vercel** y **Netlify**.
+El build usa Nitro con el preset `vercel`. Conecta este repositorio y deja el comando de build en `npm run build`.
 
-### Vercel
-1. Conecta el repositorio
-2. El directorio raíz es la carpeta del sitio
-3. Deploy automático
+## Netlify
 
-### Netlify
-1. Conecta el repositorio
-2. Publish directory: `.` (o la carpeta del sitio)
-3. Deploy
-
-## Local
-```bash
-python -m http.server 8000
-```
-Luego abre http://localhost:8000
+`netlify.toml` fija `NITRO_PRESET=netlify` y publica la carpeta `dist`.

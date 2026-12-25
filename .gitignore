@@ -1,0 +1,14 @@
+node_modules
+.vercel
+.tanstack
+.output
+dist
+.netlify
+screenshots
+attachments
+artifacts
+public/__grok
+*.log
+.DS_Store
+.grok/*
+!.grok/app-env.json
