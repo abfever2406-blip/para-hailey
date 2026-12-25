@@ -6,25 +6,64 @@ const lilyColors = [
   'assets/lily-purple.jpg',
   'assets/lily-yellow.jpg'
 ];
+const cssColors = ['pink', 'white', 'purple', 'yellow'];
 
 function createLilies() {
-  const count = 40;
+  const count = 35;
   for (let i = 0; i < count; i++) {
     const lily = document.createElement('div');
     lily.className = 'lily';
     const color = lilyColors[Math.floor(Math.random() * lilyColors.length)];
     lily.style.backgroundImage = `url('${color}')`;
     
-    // Path-like distribution
     const progress = i / count;
-    const x = 10 + Math.sin(progress * Math.PI * 3) * 30 + Math.random() * 20;
-    const y = progress * 90 + Math.random() * 5;
+    const x = 8 + Math.sin(progress * Math.PI * 2.5) * 28 + Math.random() * 18;
+    const y = progress * 92 + Math.random() * 4;
     
     lily.style.left = `${x}%`;
     lily.style.top = `${y}%`;
-    lily.style.transform = `rotate(${Math.random() * 30 - 15}deg) scale(${0.7 + Math.random() * 0.6})`;
+    lily.style.animationDelay = `${Math.random() * 2}s, ${Math.random() * 3}s, ${Math.random() * 0.5}s`;
+    lily.style.transform = `scale(${0.65 + Math.random() * 0.55})`;
     
     liliesContainer.appendChild(lily);
+  }
+
+  // Extra pure CSS lilies for more life
+  for (let i = 0; i < 18; i++) {
+    const cssLily = document.createElement('div');
+    const colorClass = cssColors[Math.floor(Math.random() * cssColors.length)];
+    cssLily.className = `css-lily ${colorClass}`;
+    
+    for (let p = 0; p < 6; p++) {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      cssLily.appendChild(petal);
+    }
+    const center = document.createElement('div');
+    center.className = 'center';
+    cssLily.appendChild(center);
+    
+    const progress = i / 18;
+    const x = 15 + Math.cos(progress * Math.PI * 3) * 35 + Math.random() * 15;
+    const y = progress * 88 + Math.random() * 6;
+    
+    cssLily.style.left = `${x}%`;
+    cssLily.style.top = `${y}%`;
+    cssLily.style.animationDelay = `${Math.random() * 2.5}s`;
+    cssLily.style.transform = `scale(${0.6 + Math.random() * 0.5})`;
+    
+    liliesContainer.appendChild(cssLily);
+  }
+
+  // Falling petals
+  for (let i = 0; i < 25; i++) {
+    const petal = document.createElement('div');
+    petal.className = 'petal-particle';
+    petal.style.left = `${Math.random() * 100}%`;
+    petal.style.animationDuration = `${8 + Math.random() * 10}s`;
+    petal.style.animationDelay = `${Math.random() * 8}s`;
+    petal.style.background = `linear-gradient(135deg, ${['#ffb6c1','#fff','#e1bee7','#fff9c4'][Math.floor(Math.random()*4)]}, #ff80ab)`;
+    liliesContainer.appendChild(petal);
   }
 }
 

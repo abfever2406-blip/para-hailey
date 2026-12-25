@@ -68,13 +68,131 @@ h2 {
 
 .lily {
   position: absolute;
-  width: 80px;
-  height: 80px;
+  width: 90px;
+  height: 90px;
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-  transition: transform 0.5s ease;
-  filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+  filter: drop-shadow(0 6px 12px rgba(255, 105, 180, 0.25));
+  animation: sway 6s ease-in-out infinite, float 8s ease-in-out infinite, bloom 1.2s ease-out forwards;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.lily:nth-child(odd) {
+  animation-duration: 7s, 9s, 1.2s;
+  animation-delay: 0s, 0.5s, 0s;
+}
+
+.lily:nth-child(3n) {
+  animation-duration: 5.5s, 7.5s, 1.2s;
+  animation-delay: 0.3s, 1s, 0.1s;
+}
+
+.lily:nth-child(4n) {
+  animation-duration: 8s, 10s, 1.2s;
+  animation-delay: 0.7s, 0.2s, 0.2s;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-8deg) translateX(0); }
+  25% { transform: rotate(6deg) translateX(4px); }
+  50% { transform: rotate(-4deg) translateX(-3px); }
+  75% { transform: rotate(8deg) translateX(2px); }
+}
+
+@keyframes float {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -12px; }
+}
+
+@keyframes bloom {
+  0% { transform: scale(0.2) rotate(-20deg); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Pure CSS Lily (extra layer for more life) */
+.css-lily {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  pointer-events: none;
+  z-index: 3;
+  animation: cssSway 5s ease-in-out infinite, cssFloat 7s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.css-lily .petal {
+  position: absolute;
+  width: 22px;
+  height: 32px;
+  background: radial-gradient(ellipse at center, rgba(255,182,193,0.9), rgba(255,105,180,0.7));
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  top: 0;
+  left: 50%;
+  transform-origin: bottom center;
+  opacity: 0.85;
+}
+
+.css-lily .petal:nth-child(1) { transform: rotate(0deg) translateY(-8px); }
+.css-lily .petal:nth-child(2) { transform: rotate(60deg) translateY(-8px); }
+.css-lily .petal:nth-child(3) { transform: rotate(120deg) translateY(-8px); }
+.css-lily .petal:nth-child(4) { transform: rotate(180deg) translateY(-8px); }
+.css-lily .petal:nth-child(5) { transform: rotate(240deg) translateY(-8px); }
+.css-lily .petal:nth-child(6) { transform: rotate(300deg) translateY(-8px); }
+
+.css-lily .center {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle, #fff59d, #ffd54f);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px rgba(255, 213, 79, 0.6);
+}
+
+.css-lily.pink .petal { background: radial-gradient(ellipse at center, #ffb6c1, #ff69b4); }
+.css-lily.white .petal { background: radial-gradient(ellipse at center, #ffffff, #f8bbd0); }
+.css-lily.purple .petal { background: radial-gradient(ellipse at center, #e1bee7, #ba68c8); }
+.css-lily.yellow .petal { background: radial-gradient(ellipse at center, #fff9c4, #fff176); }
+
+@keyframes cssSway {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(12deg); }
+}
+
+@keyframes cssFloat {
+  0%, 100% { transform: translateY(0) rotate(-12deg); }
+  50% { transform: translateY(-15px) rotate(12deg); }
+}
+
+/* Falling petals */
+.petal-particle {
+  position: absolute;
+  width: 12px;
+  height: 16px;
+  background: linear-gradient(135deg, #ffb6c1, #ff80ab);
+  border-radius: 50% 0 50% 50%;
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 4;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-20vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.6; }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
 }
 
 .scroll-indicator {
