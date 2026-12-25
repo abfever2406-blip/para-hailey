@@ -1,8 +1,13 @@
 [build]
-  command = "npm run build"
+  command = "NITRO_PRESET=netlify npm run build"
   publish = "dist"
 
 [build.environment]
   NITRO_PRESET = "netlify"
   NODE_VERSION = "22"
   VITE_AUTH_ENABLED = "false"
+
+[[headers]]
+  for = "/flowers/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

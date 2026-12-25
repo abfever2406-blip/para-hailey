@@ -12,10 +12,10 @@ export type Stem = {
 
 const COLORS: LilyColor[] = ["pink", "white", "purple", "yellow"];
 const PHOTOS = [
-  "/flowers/lily-pink.jpg",
-  "/flowers/lily-white.jpg",
-  "/flowers/lily-purple.jpg",
-  "/flowers/lily-yellow.jpg",
+  "/flowers/lily-pink.png",
+  "/flowers/lily-white.png",
+  "/flowers/lily-purple.png",
+  "/flowers/lily-yellow.png",
 ];
 
 function unit(index: number, salt: number) {
